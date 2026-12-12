@@ -38,4 +38,4 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
     
     output_path.parent.mkdir(parents=True, exist_ok=True)
     
-    c
+    checkpoint_path = 
