@@ -29,7 +29,7 @@ class TestTokenizerConfig(unittest.TestCase):
         self.assertEqual(SEED, 42)
 
     def test_shuffle_buffer(self):
-        self.assertEqual(SHUFFLE_BUFFER, 256)
+        self.assertEqual(SHUFFLE_BUFFER, 32)
 
     def test_language_count(self):
         self.assertEqual(len(LANGUAGES), 5)
