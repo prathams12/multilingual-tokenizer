@@ -83,7 +83,7 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
             
         else:
             
-            if state["file_offset"] ! = 0:
+            if state["file_offset"] != 0:
                 
                 raise RuntimeError(
                     "Committed corpus file is missing"
