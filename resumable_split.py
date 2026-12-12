@@ -93,8 +93,51 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
         
         source = iter(source)
         
-        with     
-    
+        with output_path.open(mode) as file:
+            
+            # Remove any uncommitted data
+            
+            file.seek(state["file_offset"])
+            file.truncate()
+            
+            # Replay previously consumed dataset rows
+            
+            for _ in range(state["rows_consumed"]):
+                
+                try:
+                    next(source)
+                
+                except StopIteration as error:
+                    raise RuntimeError(
+                        "Dataset exhausted during recovery"
+                    ) from error
+                
+            
+            if state["completed"]:
+                
+                return {
+                    "characters" : state["characters"],
+                    "documents" : state["documents"]
+                }
+            
+            while state["characters"] < target_chars:
+                
+                try:
+                    row = next(source)
+                    
+                except StopIteration as error:
+                    commit_progress(file, checkpoint_path, state)
+                    
+                    raise RuntimeError(
+                        "Dataset exhausted before "
+                        "reaching the target"
+                    ) from error
+                
+                state["rows_consumed"] += 1
+                
+                text = row.get("text")
+                
+                   
     
     
     
