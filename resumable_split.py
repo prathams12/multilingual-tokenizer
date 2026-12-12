@@ -120,7 +120,7 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                     "documents" : state["documents"]
                 }
             
-            while state["characters"] < target_chars:
+            while state["character"] < target_chars:
                 
                 try:
                     row = next(source)
@@ -147,7 +147,7 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                     
                     else:
                         
-                        remaining = (target_chars - state["characters"])
+                        remaining = (target_chars - state["character"])
                         
                         selected_text = text[:remaining]
                         
@@ -157,9 +157,9 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                         
                         file.write(payload)
                         
-                        state["characters"] += len(selected_text)
+                        state["character"] += len(selected_text)
                         
-                        state["documents"] += 1
+                        state["document"] += 1
                         
                         if (state["rows_consumed"] % checkpoint_interval) == 0:
                             
@@ -167,7 +167,7 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                             
                             print(
                                 f"{output_path.name}: "
-                                f"{state["characters"]:,}/"
+                                f"{state["character"]:,}/"
                                 f"{target_chars:,} characters"
                             )
                         
@@ -176,7 +176,7 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
             commit_progress(file, checkpoint_path, state)
             
             return {
-                "characters": state["characters"],
+                "characters": state["character"],
                 "documents": state["documents"]
             }
     
