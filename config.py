@@ -39,6 +39,8 @@ SEED = 42
 # Number of documents in streaming shuffle buffer
 SHUFFLE_BUFFER = 32
 
+CHECKPOINT_INTERVAL = 100
+
 
 # =============================================
 # 5. LANGUAGE DATASETS
