@@ -57,6 +57,7 @@ class TestCheckpoint(unittest.TestCase):
         )
         
         self.assertEqual(
+            
             load_checkpoint(self.path),
             {"characters": 2000},
         )
