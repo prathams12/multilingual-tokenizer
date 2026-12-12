@@ -151,9 +151,29 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                         
                         selected_text = text[:remaining]
                         
-                        payload = {"text": selected_text}
+                        record = {"text": selected_text}
                         
-                        payload = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")  
+                        payload = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+                        
+                        file.write(payload)
+                        
+                        state["characters"] += len(selected_text)
+                        
+                        state["documents"] += 1
+                        
+                        if (state["rows_consumed"] % checkpoint_interval) == 0:
+                            
+                            commit_progress(file, checkpoint_path, state)
+                            
+                            print(
+                                f"{output_path.name}: "
+                                f"{state["characters"]:,}/"
+                                f"{target_chars:,} characters"
+                            )
+                        
+            state["completed"] = True
+            
+            
     
     
     
