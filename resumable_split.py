@@ -57,8 +57,43 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
             "document": 0,
             "rows_consumed": 0,
             "file_offset": 0,
-            
+            "target_chars": target_chars,
+            "completed": False,
         }
+        
+        save_checkpoint(checkpoint_path, state)
+        
+        if state["target_chars"] != target_chars:
+            
+            raise RuntimeError(
+                "checkpoint target does not match"
+                "the requested collection target")
+            
+        
+        if output_path.exists():
+            
+            if output_path.stat().st_size > 0:
+                
+                raise RuntimeError(
+                    "Corpus file is smaller than"
+                    "the commited checkpoint offset"
+                )
+            
+            mode = "r+b"
+            
+        else:
+            
+            if state["file_offset"] ! = 0:
+                
+                raise RuntimeError(
+                    "Committed corpus file is missing"
+                )
+        
+            mode = "w+b"
+        
+        source = iter(source)
+        
+        with     
     
     
     
