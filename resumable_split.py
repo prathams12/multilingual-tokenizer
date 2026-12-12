@@ -51,7 +51,14 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
             )
         
         
-        
+        state = {
+            
+            "character": 0,
+            "document": 0,
+            "rows_consumed": 0,
+            "file_offset": 0,
+            
+        }
     
     
     
