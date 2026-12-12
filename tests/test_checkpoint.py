@@ -51,6 +51,7 @@ class TestCheckpoint(unittest.TestCase):
         )
         
         save_checkpoint(
+            
             self.path,
             {"characters": 2000},
         )
