@@ -137,7 +137,23 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                 
                 text = row.get("text")
                 
-                   
+                if isinstance(text, str) and text.strip():
+                    
+                    try:
+                        text.encode("utf-8")
+                    
+                    except UnicodeEncodeError:
+                        pass
+                    
+                    else:
+                        
+                        remaining = (target_chars - state["characters"])
+                        
+                        selected_text = text[:remaining]
+                        
+                        payload = {"text": selected_text}
+                        
+                        payload = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")  
     
     
     
