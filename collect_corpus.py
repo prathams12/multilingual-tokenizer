@@ -54,7 +54,8 @@ def get_stream(dataset_name, configuration):
     
     dataset = dataset.shuffle(
         buffer_size=SHUFFLE_BUFFER, 
-        seed=SEED
+        seed=SEED,
+        max_buffer_input_shards=1
     
     )
     

@@ -37,7 +37,7 @@ VOCAB_SIZE = 64_000
 SEED = 42
 
 # Number of documents in streaming shuffle buffer
-SHUFFLE_BUFFER = 256
+SHUFFLE_BUFFER = 32
 
 
 # =============================================
