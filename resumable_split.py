@@ -38,4 +38,20 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
     
     output_path.parent.mkdir(parents=True, exist_ok=True)
     
-    checkpoint_path = 
+    checkpoint_path = output_path.with_suffix(".checkpoint.json")
+    
+    state = load_checkpoint(checkpoint_path)
+    
+    if state is None :
+        
+        if output_path.exists():
+            raise RuntimeError(
+                "Output Exists without a checkpoint"
+                "use a new output path"
+            )
+        
+        
+    
+    
+    
+    
