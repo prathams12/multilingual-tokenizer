@@ -1,6 +1,6 @@
 import json 
 import os
-import pathlib as Path
+from pathlib import Path
 
 from checkpoint import save_checkpoint, load_checkpoint
 from config import CHECKPOINT_INTERVAL
