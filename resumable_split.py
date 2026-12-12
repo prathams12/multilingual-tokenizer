@@ -173,7 +173,12 @@ def fill_split(source, output_path, target_chars, checkpoint_interval=CHECKPOINT
                         
             state["completed"] = True
             
+            commit_progress(file, checkpoint_path, state)
             
+            return {
+                "characters": state["characters"],
+                "documents": state["documents"]
+            }
     
     
     
