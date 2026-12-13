@@ -30,6 +30,7 @@ VALID_CHARS_PER_LANG = 1_000_000
 VOCAB_SIZE = 64_000
 
 
+
 # =============================================
 # 4. REPRODUCIBILITY & STREAMING
 # =============================================
@@ -66,3 +67,23 @@ assert sum(
     percentage
     for _, _, percentage in LANGUAGES.values()
 ) == 100, "Language percentages must total 100"
+
+
+# =============================================
+# 7. Maximum retires after intital attempt
+# =============================================
+
+MAX_RETRIES = 5
+
+# =============================================
+# 8. Initial retry delay in seconds
+# =============================================
+
+INITIAL_RETRY_DELAY = 2
+
+# =============================================
+# 9. Maximum retry delay in seconds
+# =============================================
+
+MAX_RETRY_DELAY = 60
+
